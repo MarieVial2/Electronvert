@@ -6,13 +6,13 @@ import java.time.LocalDate;
 public abstract class Contrat {
     
     public static final String CLASSIQUE = "Classique";
-    public static final String ECHIANCER = "Echeancier";
+    public static final String ECHEANCIER = "Echeancier";
 
     public static final String PLEIN = "Plein";
     public static final String HP_HC = "HP_HC";
    
     public static final String MENSUEL = "Mensuel";
-    public static final String ECHIANCER_11 = "Echeancier_11";
+    public static final String ECHEANCIER_11 = "Echeancier_11";
     
     private int idContrat;
     private LocalDate dateSouscription;

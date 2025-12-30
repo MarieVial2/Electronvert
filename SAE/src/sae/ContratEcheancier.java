@@ -8,7 +8,7 @@ public class ContratEcheancier extends Contrat {
     private double mensualiteFixe = 30.0; // exemple de montant mensuel fixe
 
     public ContratEcheancier(int idContrat, LocalDate dateSouscription, String typeTarif, String modeFacturation) {
-        super(idContrat, dateSouscription, Contrat.ECHIANCER, typeTarif, modeFacturation);
+        super(idContrat, dateSouscription, Contrat.ECHEANCIER, typeTarif, modeFacturation);
     }
 
     @Override
