@@ -1,9 +1,0 @@
-package electronvert.model;
-
-public class Entreprise extends Utilisateur {
-    private String nomEntreprise;
-
-    public Entreprise(String nom, String prenom, String email) {
-        super(nom, prenom, email);
-    }
-}
