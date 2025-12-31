@@ -3,36 +3,27 @@ package sae;
 
 import java.time.LocalDate;
 
-public class ReleveHPHC extends Releve {
+public class ReleveHPHC extends ReleveClassique {
 
-    private final double consommationPleine;
-    private final double consommationCreuse;
+    private final double indexCumulCreuse;
 
-    public ReleveHPHC(LocalDate dateReleve,
-                      double consommationPleine,
-                      double consommationCreuse) {
-
-        super(dateReleve);
-        this.consommationPleine = consommationPleine;
-        this.consommationCreuse = consommationCreuse;
+    public ReleveHPHC(LocalDate dateReleve, double indexCumulPlein, double indexCumulCreuse) {
+        super(dateReleve, indexCumulPlein);
+        this.indexCumulCreuse = indexCumulCreuse;
     }
 
     @Override
-    public double getConsommationPleine() {
-        return consommationPleine;
+    public double getConsommationCreuse(Releve relevePrecedent) {
+        if (relevePrecedent == null) return indexCumulCreuse;
+        return indexCumulCreuse - ((ReleveHPHC) relevePrecedent).indexCumulCreuse;
     }
 
-    @Override
-    public double getConsommationCreuse() {
-        return consommationCreuse;
-    }
-    
     @Override
     public String toString() {
-    return "ReleveHPHC [id=" + getIdReleve() +
-           ", date=" + getDateReleve() +
-           ", pleine=" + consommationPleine +
-           ", creuse=" + consommationCreuse + "]";
+        return "ReleveHPHC [date=" + getDateReleve() +
+               ", indexCumulPlein=" + super.getConsommationPleine(null) +
+               ", indexCumulCreuse=" + indexCumulCreuse + "]";
     }
 }
+
 

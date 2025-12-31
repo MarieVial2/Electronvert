@@ -36,19 +36,18 @@ public class ContratEcheancier extends Contrat {
      * (consommation réelle - sommes déjà payées)
      */
     @Override
-    public double calculerFacture(Releve releve) {
+    public double calculerFacture(Releve releve, Releve relevePrecedent) {
 
         double montantConsommation;
 
         if (getTypeTarif().equals(Contrat.PLEIN)) {
-            montantConsommation =
-                    releve.getConsommationPleine() * getTarifKWhPlein();
+            montantConsommation = releve.getConsommationPleine(relevePrecedent) * getTarifKWhPlein();
         } else {
-            montantConsommation =
-                    releve.getConsommationPleine() * getTarifKWhPlein()
-                  + releve.getConsommationCreuse() * getTarifKWhCreuse();
+            montantConsommation = releve.getConsommationPleine(relevePrecedent) * getTarifKWhPlein()
+                                + releve.getConsommationCreuse(relevePrecedent) * getTarifKWhCreuse();
         }
 
+        // Somme déjà payée par le client
         double totalDejaPaye = NB_MENSUALITES * montantMensualite;
 
         // Montant de la facture de régularisation
@@ -64,3 +63,4 @@ public class ContratEcheancier extends Contrat {
         return 0.10;
     }
 }
+

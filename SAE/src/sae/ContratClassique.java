@@ -3,34 +3,23 @@ package sae;
 
 import java.time.LocalDate;
 
+
 public class ContratClassique extends Contrat {
 
-    public ContratClassique(LocalDate dateSouscription,
-                            String typeTarif) {
-
-        super(dateSouscription,
-              Contrat.CLASSIQUE,      
-              typeTarif,
-              Contrat.MENSUEL);
+    public ContratClassique(LocalDate dateSouscription, String typeTarif) {
+        super(dateSouscription, Contrat.CLASSIQUE, typeTarif, Contrat.MENSUEL); // modeFacturation = Mensuel
     }
 
     @Override
-    public double calculerFacture(Releve releve) {
-
+    public double calculerFacture(Releve releve, Releve relevePrecedent) {
         if (getTypeTarif().equals(Contrat.PLEIN)) {
-            return releve.getConsommationPleine() * getTarifKWhPlein();
+            return releve.getConsommationPleine(relevePrecedent) * getTarifKWhPlein();
         }
-
-        return releve.getConsommationPleine() * getTarifKWhPlein()
-             + releve.getConsommationCreuse() * getTarifKWhCreuse();
+        return releve.getConsommationPleine(relevePrecedent) * getTarifKWhPlein()
+             + releve.getConsommationCreuse(relevePrecedent) * getTarifKWhCreuse();
     }
 
-    // Tarifs simples (niveau SAE)
-    private double getTarifKWhPlein() {
-        return 0.15;
-    }
-
-    private double getTarifKWhCreuse() {
-        return 0.10;
-    }
+    private double getTarifKWhPlein() { return 0.15; }
+    private double getTarifKWhCreuse() { return 0.10; }
 }
+
