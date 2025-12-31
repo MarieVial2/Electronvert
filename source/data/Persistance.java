@@ -18,8 +18,7 @@ public class Persistance {
     public void sauvegarder(){
         try {
 
-
-            FileWriter File = new FileWriter("data.txt");
+            FileWriter File = new FileWriter("db/data.txt");
             for (Client client : clients.values()) {
                 String ligne = client.getEmail() + "|" +
                         client.getNom() + "|" +
@@ -32,6 +31,6 @@ public class Persistance {
         }
     }
 
-    private HashMap<String, Client> clients;
+    private final HashMap<String, Client> clients;
 
 }
