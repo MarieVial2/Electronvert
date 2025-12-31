@@ -5,25 +5,32 @@ import java.time.LocalDate;
 
 public class ContratClassique extends Contrat {
 
-    public ContratClassique(int idContrat, LocalDate dateSouscription, String typeTarif, String modeFacturation) {
-        super(idContrat, dateSouscription, Contrat.CLASSIQUE, typeTarif, modeFacturation);
+    public ContratClassique(LocalDate dateSouscription,
+                            String typeTarif) {
+
+        super(dateSouscription,
+              Contrat.CLASSIQUE,      
+              typeTarif,
+              Contrat.MENSUEL);
     }
 
     @Override
     public double calculerFacture(Releve releve) {
+
         if (getTypeTarif().equals(Contrat.PLEIN)) {
             return releve.getConsommationPleine() * getTarifKWhPlein();
-        } else { // HP/HC
-            return releve.getConsommationPleine() * getTarifKWhPlein() +
-                   releve.getConsommationCreuse() * getTarifKWhCreuse();
         }
+
+        return releve.getConsommationPleine() * getTarifKWhPlein()
+             + releve.getConsommationCreuse() * getTarifKWhCreuse();
     }
 
-    // Exemple simple : tarifs fixes (peuvent être modifiés)
-    private double getTarifKWhPlein() { return 0.15; }   // 0,15€ par kWh
-    private double getTarifKWhCreuse() { return 0.10; } // 0,10€ par kWh
+    // Tarifs simples (niveau SAE)
+    private double getTarifKWhPlein() {
+        return 0.15;
+    }
+
+    private double getTarifKWhCreuse() {
+        return 0.10;
+    }
 }
-
-
-
-

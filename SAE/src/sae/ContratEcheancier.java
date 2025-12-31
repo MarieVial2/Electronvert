@@ -5,19 +5,62 @@ import java.time.LocalDate;
 
 public class ContratEcheancier extends Contrat {
 
-    private double mensualiteFixe = 30.0; // exemple de montant mensuel fixe
+    // Nombre de mensualités fixes
+    private static final int NB_MENSUALITES = 11;
 
-    public ContratEcheancier(int idContrat, LocalDate dateSouscription, String typeTarif, String modeFacturation) {
-        super(idContrat, dateSouscription, Contrat.ECHEANCIER, typeTarif, modeFacturation);
+    // Montant d'une mensualité fixe
+    private double montantMensualite;
+
+    public ContratEcheancier(LocalDate dateSouscription,
+                             String typeTarif,
+                             double montantMensualite) {
+
+        super(dateSouscription,
+              Contrat.ECHEANCIER,
+              typeTarif,
+              Contrat.ECHEANCIER_11);
+
+        this.montantMensualite = montantMensualite;
     }
 
+    public double getMontantMensualite() {
+        return montantMensualite;
+    }
+
+    public void setMontantMensualite(double montantMensualite) {
+        this.montantMensualite = montantMensualite;
+    }
+
+    /**
+     * Calcul de la facture de régularisation
+     * (consommation réelle - sommes déjà payées)
+     */
     @Override
     public double calculerFacture(Releve releve) {
-        // Pour simplifier : retourne la mensualité fixe
-        // La régularisation sera ajoutée sur la 12ème facture
-        return mensualiteFixe;
+
+        double montantConsommation;
+
+        if (getTypeTarif().equals(Contrat.PLEIN)) {
+            montantConsommation =
+                    releve.getConsommationPleine() * getTarifKWhPlein();
+        } else {
+            montantConsommation =
+                    releve.getConsommationPleine() * getTarifKWhPlein()
+                  + releve.getConsommationCreuse() * getTarifKWhCreuse();
+        }
+
+        double totalDejaPaye = NB_MENSUALITES * montantMensualite;
+
+        // Montant de la facture de régularisation
+        return montantConsommation - totalDejaPaye;
     }
 
-    public double getMensualiteFixe() { return mensualiteFixe; }
-    public void setMensualiteFixe(double mensualiteFixe) { this.mensualiteFixe = mensualiteFixe; }
+    // Tarifs fixes simplifiés (niveau SAE)
+    private double getTarifKWhPlein() {
+        return 0.15;
+    }
+
+    private double getTarifKWhCreuse() {
+        return 0.10;
+    }
 }

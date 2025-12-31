@@ -2,56 +2,45 @@ package sae;
 
 import java.time.LocalDate;
 
-public class Releve {
-    private int idReleve;
+public abstract class Releve {
+
+    // Compteur automatique pour les relevés
+    private static int cpt = 1;
+
+    private final int idReleve;
     private LocalDate dateReleve;
-    private double consommationPleine; // pour contrat classique ou HP
-    private double consommationCreuse; // pour HP/HC
-    private boolean valide;
 
-    // Constructeur pour plein tarif (classique)
-    public Releve(int idReleve, LocalDate dateReleve, double consommationPleine) {
-        this.idReleve = idReleve;
+    protected Releve(LocalDate dateReleve) {
+        this.idReleve = cpt++;
         this.dateReleve = dateReleve;
-        this.consommationPleine = consommationPleine;
-        this.consommationCreuse = 0;
-        this.valide = true;
     }
 
-    // Constructeur pour HP/HC
-    public Releve(int idReleve, LocalDate dateReleve, double consommationPleine, double consommationCreuse) {
-        this.idReleve = idReleve;
-        this.dateReleve = dateReleve;
-        this.consommationPleine = consommationPleine;
-        this.consommationCreuse = consommationCreuse;
-        this.valide = true;
+    public final int getIdReleve() {
+        return idReleve;
     }
 
-    public int getIdReleve() { return idReleve; }
-    public void setIdReleve(int idReleve) { this.idReleve = idReleve; }
+    public LocalDate getDateReleve() {
+        return dateReleve;
+    }
 
-    public LocalDate getDateReleve() { return dateReleve; }
-    public void setDateReleve(LocalDate dateReleve) { this.dateReleve = dateReleve; }
+    public void setDateReleve(LocalDate dateReleve) {
+        this.dateReleve = dateReleve;
+    }
 
-    public double getConsommationPleine() { return consommationPleine; }
-    public void setConsommationPleine(double consommationPleine) { this.consommationPleine = consommationPleine; }
-
-    public double getConsommationCreuse() { return consommationCreuse; }
-    public void setConsommationCreuse(double consommationCreuse) { this.consommationCreuse = consommationCreuse; }
-
-    public boolean isValide() { return valide; }
-    public void setValide(boolean valide) { this.valide = valide; }
+    // Méthodes utilisées par les contrats
+    public abstract double getConsommationPleine();
+    public abstract double getConsommationCreuse();
+    
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) return true;
+        if (obj == null || getClass() != obj.getClass()) return false;
+        Releve autre = (Releve) obj;
+        return this.idReleve == autre.idReleve;
+    }
 
     @Override
-    public String toString() {
-        if (consommationCreuse > 0) {
-            return "Releve [id=" + idReleve + ", date=" + dateReleve +
-                   ", HP=" + consommationPleine + " kWh, HC=" + consommationCreuse + " kWh, valide=" + valide + "]";
-        } else {
-            return "Releve [id=" + idReleve + ", date=" + dateReleve +
-                   ", consommation=" + consommationPleine + " kWh, valide=" + valide + "]";
-        }
+    public int hashCode() {
+        return Integer.hashCode(idReleve);
     }
 }
-
-
