@@ -1,4 +1,4 @@
-package sae;
+package model;
 
 import java.time.LocalDate;
 
