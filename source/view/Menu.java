@@ -28,7 +28,6 @@ public abstract class Menu {
             System.out.println("Veuillez saisir votre choix : ");
             Scanner scanner = new Scanner(System.in);
             choix = scanner.nextInt();
-
             if (choix == 1) {
                 Connexion();
             } else if (choix == 2) {
@@ -59,11 +58,18 @@ public abstract class Menu {
         System.out.println("Vous êtes client ou administrateur ? : \n");
         System.out.println("1. Client\n2. Administrateur\n");
         int typeUtilisateur = scanner.nextInt();
+        this.scanner.nextLine();
         if (typeUtilisateur == 1) {
             Client nouveauClient = clientController.ajouterClient(nom, prenom, email, motDePasse);
             System.out.println("Inscription réussie du client :" + nouveauClient );
+            Client nouveauClient = new Client(nom, prenom, email, motDePasse.hashCode());
+            /*data.ajouterClient(nouveauClient);
+            data.sauvegarder();*/
+            System.out.println("Inscription réussie en tant que client !");
         } else if (typeUtilisateur == 2) {
-            Entreprise nouvelleEntreprise = new Entreprise(nom, prenom, email, motDePasse);
+            /*Entreprise nouvelleEntreprise = new Entreprise(nom, prenom, email, motDePasse.hashCode());
+            data.ajouterAdministrateur(nouvelleEntreprise);
+            data.sauvegarder();*/
             System.out.println("Inscription réussie en tant qu'administrateur !");
         } else {
             System.out.println("Type d'utilisateur invalide. Veuillez réessayer.");
