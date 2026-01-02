@@ -1,5 +1,9 @@
 package model.utilisateurs;
 
+import static model.utils.Validation.chaineValide;
+import static model.utils.Validation.emailValide;
+import static model.utils.Validation.validerChaine;
+
 public abstract class Utilisateur {
 
 
@@ -23,16 +27,29 @@ public abstract class Utilisateur {
     }
 
     public void setPrenom(String prenom) {
-        this.prenom = prenom;
+        if(chaineValide(prenom))
+            this.nom = validerChaine(prenom);
+        else
+            throw new IllegalArgumentException("Le prenom est invalide (null ou vide ou contient un chiffre)!");
+    
     }
+    
     public void setNom(String nom) {
-        this.nom = nom;
+        if(chaineValide(nom))
+            this.nom = validerChaine(nom);
+        else
+            throw new IllegalArgumentException("Le nom est invalide (null ou vide ou contient un chiffre)!");
     }
 
 
-    public void setEmail(String email) {
-        this.email = email;
+     public void setEmail(String email) {
+        if(emailValide(email))
+            this.nom = email;
+        else
+            throw new IllegalArgumentException("L'email n'a pas la forme correcte (exemple@nom.fr)!");
+    
     }
+     
 
     @Override
     public String toString() {

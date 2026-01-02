@@ -1,8 +1,8 @@
 package view;
 
+import controller.ClientController;
 import java.util.Scanner;
 
-import data.Persistance;
 import model.utilisateurs.Client;
 import model.utilisateurs.Entreprise;
 
@@ -11,7 +11,7 @@ public abstract class Menu {
 
     public Menu() {
         this.scanner = new Scanner(System.in);
-        this.data = new Persistance();
+        this.clientController = new ClientController();
     }
 
     public void afficherMenu() {
@@ -60,10 +60,8 @@ public abstract class Menu {
         System.out.println("1. Client\n2. Administrateur\n");
         int typeUtilisateur = scanner.nextInt();
         if (typeUtilisateur == 1) {
-            Client nouveauClient = new Client(nom, prenom, email, motDePasse);
-            data.ajouterClient(nouveauClient);
-            data.sauvegarder();
-            System.out.println("Inscription réussie en tant que client !");
+            Client nouveauClient = clientController.ajouterClient(nom, prenom, email, motDePasse);
+            System.out.println("Inscription réussie du client :" + nouveauClient );
         } else if (typeUtilisateur == 2) {
             Entreprise nouvelleEntreprise = new Entreprise(nom, prenom, email, motDePasse);
             System.out.println("Inscription réussie en tant qu'administrateur !");
@@ -77,5 +75,5 @@ public abstract class Menu {
     private int choix;
     private String email;
     private String motDePasse;
-    private Persistance data;
+    private ClientController clientController;
 }
