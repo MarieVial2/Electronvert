@@ -5,5 +5,6 @@ public class Main {
         System.out.println("Bienvenue dans l'application ElectronVert !");
         Menu menu = new Menu() {};
         menu.demarrer();
+
     }
 }

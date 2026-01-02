@@ -7,7 +7,7 @@ import static model.utils.Validation.validerChaine;
 public abstract class Utilisateur {
 
 
-    public Utilisateur(String nom, String prenom, String email, String motDePasse) {
+    public Utilisateur(String nom, String prenom, String email, int motDePasse) {
         this.nom = nom;
         this.prenom = prenom;
         this.email = email;
@@ -25,6 +25,8 @@ public abstract class Utilisateur {
     public String getEmail() {
         return email;
     }
+
+    public int getmotDePasse() { return motDePasse; }
 
     public void setPrenom(String prenom) {
         if(chaineValide(prenom))
@@ -62,5 +64,5 @@ public abstract class Utilisateur {
     private String nom;
     private String prenom;
     private String email;
-    private String motDePasse;
+    private int motDePasse;
 }
