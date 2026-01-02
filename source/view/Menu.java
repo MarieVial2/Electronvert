@@ -6,7 +6,14 @@ import java.util.Scanner;
 import model.utilisateurs.Client;
 import model.utilisateurs.Entreprise;
 
-public abstract class Menu {
+/**
+ * Classe abstraite représentant le menu principal de l'application.
+ * Gère l'affichage et les interactions utilisateur pour la connexion et l'inscription.
+ *
+ * @p1911799 Jounaid Mazni
+ */
+
+public class Menu {
 
 
     public Menu() {
@@ -15,9 +22,10 @@ public abstract class Menu {
     }
 
     public void afficherMenu() {
-        System.out.println("=== Menu Principal ===");
+        System.out.println("=== Electron vert ===");
         System.out.println("1. Connexion");
         System.out.println("2. Inscription");
+        System.out.println("0. Quitter");
     }
 
 
@@ -25,14 +33,20 @@ public abstract class Menu {
         boolean continuer = true;
         while (continuer) {
             afficherMenu();
-            System.out.println("Veuillez saisir votre choix : ");
-            Scanner scanner = new Scanner(System.in);
+            System.out.println("Veuillez saisir votre choix :\n");
             choix = scanner.nextInt();
+            scanner.nextLine();
             if (choix == 1) {
+                clear();
                 Connexion();
             } else if (choix == 2) {
+                clear();
                 Inscription();
-            } else {
+            } else if (choix == 0) {
+                continuer = false;
+                System.out.println("fin de service");
+            }
+            else {
                 System.out.println("Choix invalide. Veuillez réessayer.");
             }
         }}
@@ -43,6 +57,14 @@ public abstract class Menu {
         String email = scanner.nextLine();
         System.out.println("Veuillez entrer votre mot de passe : \n");
         String motDePasse = scanner.nextLine();
+        clear();
+        data.authentification(email, motDePasse);
+    }
+
+    private void clear() {
+        for (int i = 0; i < 15; i++) {
+            System.out.println("\n");
+        }
     }
 
     public void Inscription() {
@@ -59,6 +81,7 @@ public abstract class Menu {
         System.out.println("1. Client\n2. Administrateur\n");
         int typeUtilisateur = scanner.nextInt();
         this.scanner.nextLine();
+        clear();
         if (typeUtilisateur == 1) {
             Client nouveauClient = clientController.ajouterClient(nom, prenom, email, motDePasse);
             System.out.println("Inscription réussie du client :" + nouveauClient );

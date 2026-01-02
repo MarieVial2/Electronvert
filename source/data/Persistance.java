@@ -1,9 +1,19 @@
 package data;
 import model.utilisateurs.Client;
 import model.utilisateurs.Entreprise;
+import view.MenuAdmin;
+import view.MenuClient;
 
 import java.io.*;
 import java.util.HashMap;
+
+/**
+ * Classe responsable de la persistance des données.
+ *   Gère la sauvegarde et le chargement des clients et administrateurs
+ *   depuis des fichiers texte.
+ *
+ * @p1911799 Jounaid Mazni
+ */
 
 public class Persistance {
 
@@ -11,6 +21,8 @@ public class Persistance {
     public Persistance() {
         clients = new HashMap<>();
         administrateur = new HashMap<>();
+        this.chargerClients();
+        this.chargerAdmins();
     }
     public void ajouterClient(Client client) {
         clients.put(client.getEmail(), client);
@@ -24,25 +36,21 @@ public class Persistance {
     private void chargerClients() {
         File file = new File("db/clients.txt");
 
-        if (file.exists() == false) {
+        if (!file.exists()) {
             return;
         }
 
         try {
-            BufferedReader reader = new BufferedReader(new FileReader(file));
+            FileReader fr = new FileReader(file);
+            BufferedReader reader = new BufferedReader(fr);
             String ligne = reader.readLine();
 
             while (ligne != null) {
                 String[] parts = ligne.split("\\|");
 
-                if (parts.length >= 4) {
-                    String email = parts[0];
-                    String nom = parts[1];
-                    String prenom = parts[2];
-                    int motDePasse = Integer.parseInt(parts[3]);
-
-                    Client client = new Client(nom, prenom, email, motDePasse);
-                    clients.put(email, client);
+                if (parts.length == 4) {
+                    Client client = new Client(parts[1], parts[2], parts[0], Integer.parseInt(parts[3]));
+                    clients.put(parts[0], client);
                 }
 
                 ligne = reader.readLine();
@@ -50,8 +58,8 @@ public class Persistance {
 
             reader.close();
 
-        } catch (IOException e) {
-            System.out.println("Erreur lors du chargement des clients");
+        } catch (Exception e) {
+            System.out.println("Erreur chargement");
         }
     }
 
@@ -64,7 +72,9 @@ public class Persistance {
         }
 
         try {
-            BufferedReader reader = new BufferedReader(new FileReader(file));
+
+            FileReader fr = new FileReader(file);
+            BufferedReader reader = new BufferedReader(fr);
             String ligne = reader.readLine();
 
             while (ligne != null) {
@@ -85,8 +95,32 @@ public class Persistance {
 
             reader.close();
 
-        } catch (IOException e) {
+        } catch (Exception e) {
             System.out.println("Erreur lors du chargement des administrateurs");
+        }
+    }
+
+
+    public void authentification(String email, String mdp){
+        if(clients.containsKey(email)) {
+            Client session = clients.get(email);
+            if (session.getmotDePasse() == mdp.hashCode()) {
+                System.out.println("Connexion client reussi");
+                MenuClient MC = new MenuClient(clients.get(email));
+                MC.demarrer();
+            }
+        }
+
+        if (administrateur.containsKey(email)) {
+            Entreprise session = administrateur.get(email);
+            if(session.getmotDePasse() == mdp.hashCode()) {
+                System.out.println("Connexion administrateur reussi");
+                MenuAdmin MA = new MenuAdmin(administrateur.get(email));
+                MA.demarrer();
+            }
+        }
+        if(!administrateur.containsKey(email) && !clients.containsKey(email)) {
+            System.out.println("Utilisateur introuvable");
         }
     }
 
