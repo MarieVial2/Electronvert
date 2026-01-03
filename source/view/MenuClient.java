@@ -5,6 +5,10 @@ import view.Menu;
 
 import java.util.Scanner;
 
+/*
+ * @p1911799 Jounaid Mazni
+ */
+
 public class MenuClient {
     public MenuClient(Client session){
         this.actif = session;

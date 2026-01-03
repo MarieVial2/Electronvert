@@ -12,7 +12,7 @@ import java.util.HashMap;
  *   Gère la sauvegarde et le chargement des clients et administrateurs
  *   depuis des fichiers texte.
  *
- * @p1911799 Jounaid Mazni
+ * @author Jounaid Mazni
  */
 
 public class Persistance {

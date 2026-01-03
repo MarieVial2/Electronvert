@@ -3,6 +3,11 @@ package controller;
 import data.Persistance;
 import model.utilisateurs.Entreprise;
 
+
+/*
+ * @author Jounaid Mazni
+ */
+
 public class AdminController {
     
     private Persistance persistance;

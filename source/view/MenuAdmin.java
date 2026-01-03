@@ -7,6 +7,10 @@ import model.utilisateurs.Entreprise;
 
 import java.util.Scanner;
 
+/*
+ * @p1911799 Jounaid Mazni
+ */
+
 public class MenuAdmin {
     public MenuAdmin(Entreprise session) {
         this.actif = session;
@@ -16,7 +20,7 @@ public class MenuAdmin {
     }
     public void afficherMenu() {
         System.out.println("=== Espace personel : " + actif.getNom() + " " + actif.getPrenom() +" ===");
-        System.out.println("1. Création client");
+        System.out.println("1. Création client/admin");
         System.out.println("2. Modification client");
         System.out.println("3. Clôture de contrat");
         System.out.println("4. Relance");
@@ -33,10 +37,10 @@ public class MenuAdmin {
             choix = scanner.nextInt();
             scanner.nextLine();
             if(choix == 1){ menu.Inscription();}
-            else if(choix == 2){ System.out.println("à coder");}
-            else if(choix == 3){ System.out.println("à coder");}
-            else if(choix == 4){ System.out.println("à coder");}
-            else if(choix == 5){ System.out.println("à coder");}
+            else if(choix == 2){ System.out.println("à coder"); }
+            else if(choix == 3){ System.out.println("à coder"); }
+            else if(choix == 4){ System.out.println("à coder"); }
+            else if(choix == 5){ System.out.println("à coder"); }
             else if(choix == 0){
                 continuer = false;
                 System.out.println("Retour Menu Principale \n");
@@ -44,8 +48,6 @@ public class MenuAdmin {
             else{
                 System.out.println("Choix invalide. Veuillez réessayer.");}
         }
-
-
         }
 
 

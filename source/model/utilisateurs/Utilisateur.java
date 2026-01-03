@@ -1,5 +1,10 @@
 package model.utilisateurs;
 
+
+/*
+ * @author Jounaid Mazni
+ */
+
 public abstract class Utilisateur {
 
 
