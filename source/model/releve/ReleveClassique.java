@@ -7,8 +7,8 @@ public class ReleveClassique extends Releve {
 
     private final double indexCumulPlein;
 
-    public ReleveClassique(LocalDate dateReleve, double indexCumulPlein) {
-        super(dateReleve);
+    public ReleveClassique(String email, LocalDate dateReleve, double indexCumulPlein) {
+        super(email, dateReleve);
         this.indexCumulPlein = indexCumulPlein;
     }
 
@@ -25,7 +25,7 @@ public class ReleveClassique extends Releve {
 
     @Override
     public String toString() {
-        return "ReleveClassique [date=" + getDateReleve() +
+        return "ReleveClassique [Client="+getEmail()+", date=" + getDateReleve() +
                ", indexCumulPlein=" + indexCumulPlein + "]";
     }
 }

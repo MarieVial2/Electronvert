@@ -5,9 +5,19 @@ import java.time.LocalDate;
 public abstract class Releve {
 
     private LocalDate dateReleve;
+    private String email;
 
-    protected Releve(LocalDate dateReleve) {
+    protected Releve(String email, LocalDate dateReleve) {
         this.dateReleve = dateReleve;
+        this.email = email;
+    }
+
+    public String getEmail() {
+        return email;
+    }
+
+    public void setEmail(String email) {
+        this.email = email;
     }
 
     public LocalDate getDateReleve() { return dateReleve; }
@@ -19,7 +29,7 @@ public abstract class Releve {
 
     @Override
     public String toString() {
-        return "Releve [date=" + dateReleve + "]";
+        return "Releve [client="+email+"date=" + dateReleve + "]";
     }
 
     @Override
@@ -27,7 +37,7 @@ public abstract class Releve {
         if (this == obj) return true;
         if (obj == null || getClass() != obj.getClass()) return false;
         Releve autre = (Releve) obj;
-        return dateReleve.equals(autre.dateReleve);
+        return dateReleve.equals(autre.dateReleve) && (email.equals(autre.email));
     }
 
     @Override

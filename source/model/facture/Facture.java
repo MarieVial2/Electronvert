@@ -7,18 +7,18 @@ package model.facture;
 import java.util.Date;
 
 /**
- *
- * @author vialm
+ * 
+ * @author Marie Vial
  */
 public class Facture {
     private int id;
-    private int idClient;
+    private String email;
     private Date dateEmission;
     private Statut statut;
     private double montantTotal;
 
-    public Facture(int idClient, double montantTotal) {
-        this.idClient = idClient;
+    public Facture(String email, double montantTotal) {
+        this.email = email;
         this.dateEmission = new Date();
         this.statut = Statut.EMISE;
         this.montantTotal = montantTotal;
@@ -32,13 +32,15 @@ public class Facture {
         this.id = id;
     }
 
-    public int getIdClient() {
-        return idClient;
+    public String getEmail() {
+        return email;
     }
 
-    public void setIdClient(int idClient) {
-        this.idClient = idClient;
+    public void setEmail(String email) {
+        this.email = email;
     }
+
+    
 
     public Date getDateEmission() {
         return dateEmission;
@@ -66,7 +68,9 @@ public class Facture {
 
     @Override
     public String toString() {
-        return super.toString(); //To change body of generated methods, choose Tools | Templates.
+        return "Facture N°"+ getId()+ 
+                "\nMontant total : "+getMontantTotal()+ "€" +
+                "\nStatut : "+getStatut();
     }
     
     

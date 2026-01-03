@@ -18,9 +18,9 @@ public class MainTest {
         /* ========================= */
         /* Contrat Classique - Ancien locataire */
         /* ========================= */
-        Releve releveC1 = new ReleveClassique(LocalDate.of(2025, 1, 1), 1000);
-        Releve releveC2 = new ReleveClassique(LocalDate.of(2025, 2, 1), 1200);
-        Releve releveC3 = new ReleveClassique(LocalDate.of(2025, 3, 1), 1350);
+        Releve releveC1 = new ReleveClassique("mail", LocalDate.of(2025, 1, 1), 1000);
+        Releve releveC2 = new ReleveClassique("mail", LocalDate.of(2025, 2, 1), 1200);
+        Releve releveC3 = new ReleveClassique("mail", LocalDate.of(2025, 3, 1), 1350);
 
         Contrat contratClassique1 = new ContratClassique(LocalDate.of(2025, 1, 1), Contrat.PLEIN);
 
@@ -38,7 +38,7 @@ public class MainTest {
         /* ========================= */
         Contrat contratClassique2 = new ContratClassique(LocalDate.of(2025, 3, 2), Contrat.PLEIN);
 
-        Releve releveC4 = new ReleveClassique(LocalDate.of(2025, 4, 1), 1500);
+        Releve releveC4 = new ReleveClassique("mail", LocalDate.of(2025, 4, 1), 1500);
 
         System.out.println("\n--- Contrat Classique : Nouveau locataire ---");
         System.out.println(contratClassique2);
@@ -49,10 +49,10 @@ public class MainTest {
         /* ========================= */
         /* Contrat Échéancier HP/HC */
         /* ========================= */
-        Releve releveHP1 = new ReleveHPHC(LocalDate.of(2025, 1, 1), 800, 400);
-        Releve releveHP2 = new ReleveHPHC(LocalDate.of(2025, 2, 1), 950, 520);
-        Releve releveHP3 = new ReleveHPHC(LocalDate.of(2025, 3, 1), 1100, 650);
-        Releve releveHP4 = new ReleveHPHC(LocalDate.of(2025, 4, 1), 1250, 780);
+        Releve releveHP1 = new ReleveHPHC("mail", LocalDate.of(2025, 1, 1), 800, 400);
+        Releve releveHP2 = new ReleveHPHC("mail", LocalDate.of(2025, 2, 1), 950, 520);
+        Releve releveHP3 = new ReleveHPHC("mail", LocalDate.of(2025, 3, 1), 1100, 650);
+        Releve releveHP4 = new ReleveHPHC("mail", LocalDate.of(2025, 4, 1), 1250, 780);
 
         Contrat contratEcheancier = new ContratEcheancier(LocalDate.of(2025, 1, 1), Contrat.HP_HC, 50.0);
 
