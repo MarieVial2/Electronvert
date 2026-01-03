@@ -4,18 +4,86 @@
  */
 package controller;
 
+import data.Persistance;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.HashMap;
+import java.util.List;
 import model.facture.Facture;
+import model.releve.Releve;
+import model.releve.ReleveClassique;
 
 /**
  *
- * @author vialm
+ * @author Marie Vial
  */
 public class FactureController {
-    private int compteur = 0;
-    public Facture genererFacture(int idClient, double montantTotal){
-        Facture facture = new Facture(idClient, montantTotal);
+    private int compteur = 1;
+    private Persistance persistance;
+    
+    public FactureController(Persistance persistance){
+        this.persistance = persistance;
+    }
+    
+    public void genererFacture(){
+        HashMap<String, Releve> releves = persistance.getReleves();
+        List<Releve> liste = new ArrayList<>(releves.values());
+        //Je choisis cette notation pour éviter d'avoir à redéfinir le comparateur
+        liste.sort(Comparator.comparing(Releve::getEmail).thenComparing(Releve::getDateReleve)); 
+        
+        String email = "";
+        
+        double montantTotal = 0;
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy/MM/dd");
+        LocalDate date = LocalDate.parse("1991/01/01", formatter);
+        
+        
+                    
+        
+        for (Releve releve : liste){
+            
+            if (email.equals(releve.getEmail())){
+                LocalDate dateUnMoisAvant = releve.getDateReleve().minusMonths(1);
+                    
+                if (dateUnMoisAvant.equals(date)){
+                   Releve ancienReleve = new ReleveClassique(email, date, montantTotal);
+                    double difference = releve.getConsommationPleine(ancienReleve);
+                    ajouterFacture(email, difference);
+                    montantTotal = montantTotal + difference;
+                }
+            }
+            
+            email = releve.getEmail();
+            date = releve.getDateReleve();
+            
+            
+        }
+        
+       
+        
+        
+    }
+    
+    public Facture ajouterFacture(String email, double montantTotal){
+        Facture facture = new Facture(email, montantTotal);
         compteur++;
         facture.setId(compteur);
+        persistance.ajouterFacture(facture);
         return facture;
     }
+    
+    public void consulterFacture(String email) {
+        HashMap<String, Facture> factures = persistance.getFactures();
+        for (Facture facture: factures.values()) {
+            if (facture.getEmail().equals(email)) {
+                System.out.println("------");
+                System.out.println(facture);
+            }
+        }
+    }
+    
+    
+    
 }
