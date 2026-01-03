@@ -1,14 +1,17 @@
 package view;
 
+import controller.FactureController;
+import data.Persistance;
 import model.utilisateurs.Client;
-import view.Menu;
 
 import java.util.Scanner;
 
 public class MenuClient {
-    public MenuClient(Client session){
+    public MenuClient(Client session, Persistance persistance){
         this.actif = session;
         this.scanner = new Scanner(System.in);
+        this.persistance = persistance;
+        
     }
     public void afficherMenu() {
         System.out.println("=== Espace personel : " + actif.getNom() + " " + actif.getPrenom() +" ===");
@@ -22,13 +25,16 @@ public class MenuClient {
 
     public void demarrer(){
         boolean continuer = true;
+        FactureController factureController = new FactureController(persistance);
+        factureController.genererFacture();
 
         while(continuer){
             afficherMenu();
             System.out.println("Veuillez saisir votre choix : ");
             choix = scanner.nextInt();
             scanner.nextLine();
-            if(choix == 1){ System.out.println("à coder");}
+            System.out.println(this.actif.getEmail());
+            if(choix == 1){ factureController.consulterFacture(this.actif.getEmail());}
             else if(choix == 2){ System.out.println("à coder");}
             else if(choix == 3){ System.out.println("à coder");}
             else if(choix == 4){ System.out.println("à coder");}
@@ -47,4 +53,5 @@ public class MenuClient {
     private Client actif;
     private Scanner scanner;
     private int choix;
+    private Persistance persistance;
 }

@@ -7,8 +7,8 @@ public class ReleveHPHC extends ReleveClassique {
 
     private final double indexCumulCreuse;
 
-    public ReleveHPHC(LocalDate dateReleve, double indexCumulPlein, double indexCumulCreuse) {
-        super(dateReleve, indexCumulPlein);
+    public ReleveHPHC(String email, LocalDate dateReleve, double indexCumulPlein, double indexCumulCreuse) {
+        super(email, dateReleve, indexCumulPlein);
         this.indexCumulCreuse = indexCumulCreuse;
     }
 
@@ -20,7 +20,7 @@ public class ReleveHPHC extends ReleveClassique {
 
     @Override
     public String toString() {
-        return "ReleveHPHC [date=" + getDateReleve() +
+        return "ReleveHPHC [[Client="+getEmail()+", date=" + getDateReleve() +
                ", indexCumulPlein=" + super.getConsommationPleine(null) +
                ", indexCumulCreuse=" + indexCumulCreuse + "]";
     }
