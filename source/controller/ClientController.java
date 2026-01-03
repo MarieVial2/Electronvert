@@ -16,7 +16,7 @@ public class ClientController {
     private int compteur = 0;
     private Persistance persistance = new Persistance();
     
-    public Client ajouterClient(String nom, String prenom, String email, String motDePasse){
+    public Client ajouterClient(String nom, String prenom, String email, int motDePasse){
         Client nouveauClient = new Client(nom, prenom, email, motDePasse);
         compteur++;
         nouveauClient.setId(compteur);
