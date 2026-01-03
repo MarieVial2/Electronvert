@@ -1,18 +1,29 @@
 package data;
+import java.io.BufferedReader;
+import java.io.File;
+import java.io.FileReader;
 import model.utilisateurs.Client;
 import model.utilisateurs.Entreprise;
 import view.MenuAdmin;
 import view.MenuClient;
 
+
 import java.io.*;
+
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+
 import java.util.HashMap;
+import model.facture.Facture;
+import model.releve.Releve;
+import model.releve.ReleveClassique;
 
 /**
  * Classe responsable de la persistance des données.
  *   Gère la sauvegarde et le chargement des clients et administrateurs
  *   depuis des fichiers texte.
  *
- * @p1911799 Jounaid Mazni
+ * @author Jounaid Mazni
  */
 
 public class Persistance {
@@ -23,6 +34,11 @@ public class Persistance {
         administrateur = new HashMap<>();
         this.chargerClients();
         this.chargerAdmins();
+        releves = new HashMap<>();
+        factures = new HashMap<>();
+        this.chargerReleve();
+        
+
     }
     public void ajouterClient(Client client) {
         clients.put(client.getEmail(), client);
@@ -32,6 +48,12 @@ public class Persistance {
         administrateur.put(admin.getEmail(), admin);
         this.sauvegarder();
     }
+    
+    public void ajouterFacture(Facture facture){
+        factures.put(String.valueOf(facture.getId()), facture);
+        this.sauvegarder();
+    }
+    
 
     private void chargerClients() {
         File file = new File("db/clients.txt");
@@ -106,7 +128,7 @@ public class Persistance {
             Client session = clients.get(email);
             if (session.getmotDePasse() == mdp.hashCode()) {
                 System.out.println("Connexion client reussi");
-                MenuClient MC = new MenuClient(clients.get(email));
+                MenuClient MC = new MenuClient(clients.get(email), this);
                 MC.demarrer();
             }
         }
@@ -129,6 +151,7 @@ public class Persistance {
 
             FileWriter ClientFile = new FileWriter("db/clients.txt");
             FileWriter AdminFile = new FileWriter("db/admins.txt");
+            FileWriter FactureFile = new FileWriter("db/factures.txt");
             for (Client client : clients.values()) {
                 String ligne = client.getEmail() + "|" +
                         client.getNom() + "|" +
@@ -143,14 +166,74 @@ public class Persistance {
                         administrateur.getmotDePasse() + "\n";
                 AdminFile.write(ligne);
             }
+            for (Facture facture : factures.values()) {
+                String ligne = facture.getId()+ "|" +
+                        facture.getEmail()+ "|" +
+                        facture.getMontantTotal() + "|" +
+                        facture.getDateEmission() + "|" +
+                        facture.getStatut() + "\n";
+                FactureFile.write(ligne);
+            }
 
             ClientFile.close();
             AdminFile.close();
+            FactureFile.close();
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
     }
+    
+    
+    /**
+     * Lit un fichier texte db/releve.txt, transforme chaque ligne en objet Releve et stocke ces objets dans une HashMap releves
+     * @Marie Vial
+     */
+    public void chargerReleve() {
+        File file = new File("db/releve.txt");
+
+        if (file.exists() == false) {
+            return;
+        }
+
+        try {
+            BufferedReader reader = new BufferedReader(new FileReader(file));
+            String ligne = reader.readLine();
+
+            while (ligne != null) {
+                String[] parts = ligne.split("\\|");
+                    String email = parts[1];
+                    DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy/MM/dd");
+                    LocalDate date = LocalDate.parse(parts[2], formatter);
+                    double indexCumulPlein = Double.parseDouble(parts[3]);
+                    
+
+                    Releve releve = new ReleveClassique(email, date, indexCumulPlein);
+                    releves.put(parts[0], releve);
+                
+
+                ligne = reader.readLine();
+            }
+
+            reader.close();
+
+        } catch (IOException e) {
+            System.out.println("Erreur lors du chargement des relevés");
+        }
+    }
+
+    public HashMap<String, Releve> getReleves(){
+        return releves;
+    }
+    
+    public HashMap<String, Facture> getFactures(){
+        return factures;
+    }
 
     private final HashMap<String, Client> clients;
+
     private final HashMap<String, Entreprise> administrateur;
+    private final HashMap<String, Releve> releves;
+    private final HashMap<String, Facture> factures;
+
+
 }

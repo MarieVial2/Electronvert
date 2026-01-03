@@ -22,31 +22,31 @@ public class Client extends Utilisateur {
     private ModeFacturation modeFacturation;
 
 
-    public Client(String nom, String prenom, String email, Date dateSouscription, Date dateFinContrat, TypeContrat typeContrat, ModeFacturation modeFacturation, String motDePasse) {
-        
+    public Client(String nom, String prenom, String email, Date dateSouscription, Date dateFinContrat, TypeContrat typeContrat, ModeFacturation modeFacturation, int motDePasse) {
+
         super(nom, prenom, email, motDePasse);
         this.dateSouscription = new Date();
         this.dateFinContrat = dateFinContrat;
         this.typeContrat = typeContrat;
         this.modeFacturation = modeFacturation;
-        
+
     }
 
-    
-    
-    public Client(String nom, String prenom, String email, String motDePasse){
+
+
+    public Client(String nom, String prenom, String email, int motDePasse){
         super(nom, prenom, email, motDePasse);
         this.dateSouscription = new Date();
-       
+
     }
-    
+
     public int getId() {
         return id;
     }
-    
+
     public void setId(int id) {
         this.id=id;
-        
+
     }
 
 
@@ -81,16 +81,16 @@ public class Client extends Utilisateur {
     public void setModeFacturation(ModeFacturation modeFacturation) {
         this.modeFacturation = modeFacturation;
     }
-    
-   
+
+
 
     @Override
     public String toString() {
         return
                 "nom=\n" + getNom() +
-                ", prenom=\n" + getPrenom() +
-                ", email=\n" + getEmail();
+                        ", prenom=\n" + getPrenom() +
+                        ", email=\n" + getEmail();
     }
-    
-    
+
+
 }

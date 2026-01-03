@@ -6,9 +6,12 @@ j|manu|dumand|107
 zd|as|er|3169
 r|fg|e|116
 s|s||115
+hul@dmekd.fr|mazut|porti|108306
 7|7|7|0
+paul@hotmail.fr|monsieur|paul|-1147511999
 client|client|client|-1357712437
 truc||machin|3201
+mama|polorit|mama|3433378
 jounaid@mazni.fr|mazni|jounaid|103674273
 fd||fd|3262
 email|nom|prenom|-1147511999
