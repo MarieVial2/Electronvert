@@ -12,8 +12,8 @@ public class AdminController {
     
     private Persistance persistance;
     
-    public AdminController() {
-        this.persistance = new Persistance();
+    public AdminController(Persistance persistance) {
+        this.persistance = persistance;
     }
     
     public Entreprise ajouterAdministrateur(String nom, String prenom, String email, int motDePasseHash) {

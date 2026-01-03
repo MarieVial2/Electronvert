@@ -189,7 +189,7 @@ public class Persistance {
      * @Marie Vial
      */
     public void chargerReleve() {
-        File file = new File("db/releve.txt");
+        File file = new File("db/releves_plein.txt");
 
         if (file.exists() == false) {
             return;

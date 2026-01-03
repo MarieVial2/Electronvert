@@ -2,6 +2,10 @@ package view;
 
 import java.util.Scanner;
 
+import controller.ClientController;
+import controller.AdminController;
+import controller.FactureController;
+import controller.ReleveController;
 import data.Persistance;
 import model.utilisateurs.Client;
 import model.utilisateurs.Entreprise;
@@ -19,6 +23,10 @@ public class Menu {
     public Menu() {
         this.scanner = new Scanner(System.in);
         this.data = new Persistance();
+        this.adminData = new AdminController(data);
+        this.clientData = new ClientController(data);
+        this.factureData = new FactureController(data);
+        this.releveData = new ReleveController(data);
     }
 
     public void afficherMenu() {
@@ -83,12 +91,10 @@ public class Menu {
         this.scanner.nextLine();
         clear();
         if (typeUtilisateur == 1) {
-            Client nouveauClient = new Client(nom, prenom, email, motDePasse.hashCode());
-            data.ajouterClient(nouveauClient);
+            clientData.ajouterClient(nom, prenom, email, motDePasse.hashCode());
             System.out.println("Inscription réussie en tant que client !");
         } else if (typeUtilisateur == 2) {
-            Entreprise nouvelleEntreprise = new Entreprise(nom, prenom, email, motDePasse.hashCode());
-            data.ajouterAdministrateur(nouvelleEntreprise);
+            adminData.ajouterAdministrateur(nom, prenom, email, motDePasse.hashCode());
             System.out.println("Inscription réussie en tant qu'administrateur !");
         } else {
             System.out.println("Type d'utilisateur invalide. Veuillez réessayer.");
@@ -101,4 +107,8 @@ public class Menu {
     private String email;
     private String motDePasse;
     private Persistance data;
+    private ClientController clientData;
+    private AdminController adminData;
+    private FactureController factureData;
+    private ReleveController releveData;
 }

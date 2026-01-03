@@ -15,7 +15,7 @@ import model.utilisateurs.Client;
 public class ClientController {
     private int compteur = 0;
     private Persistance persistance = new Persistance();
-    
+    public ClientController(Persistance persistance){this.persistance = persistance;}
     public Client ajouterClient(String nom, String prenom, String email, int motDePasse){
         Client nouveauClient = new Client(nom, prenom, email, motDePasse);
         compteur++;

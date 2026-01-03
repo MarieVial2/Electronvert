@@ -20,7 +20,7 @@ public class MainSimulation {
             // Tarif plein
             simulateur = new SimulateurLinkyPlein(1500);
             simulateur.genererFichier(
-                    "releves_plein.txt",
+                    "db/releves_plein.txt",
                     LocalDate.of(2025, 1, 1),
                     12
             );
@@ -28,7 +28,7 @@ public class MainSimulation {
             // HP / HC
             simulateur = new SimulateurLinkyHPHC(900, 600);
             simulateur.genererFichier(
-                    "releves_hphc.txt",
+                    "db/releves_hphc.txt",
                     LocalDate.of(2025, 1, 1),
                     12
             );

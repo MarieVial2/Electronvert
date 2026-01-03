@@ -36,7 +36,7 @@ public class SimulateurLinkyPlein extends SimulateurLinky {
 
                 indexCourant += augmentation;
 
-                writer.write(i + "|"
+                writer.write(i + "|" + "test" + "|"
                         + dateCourante.format(FORMAT_DATE) + "|"
                         + indexCourant + "\n");
 
