@@ -225,8 +225,8 @@ public class Persistance {
     
     
     /**
-     * Lit un fichier texte db/releve.txt, transforme chaque ligne en objet Releve et stocke ces objets dans une HashMap releves
-     * @Marie Vial
+     * Lit un fichier texte db/releve_plein.txt, transforme chaque ligne en objet Releve et stocke ces objets dans une HashMap releves
+     * @author p2510730 Marie Vial
      */
     public void chargerReleve() {
         File file = new File("db/releves_plein.txt");
@@ -280,6 +280,10 @@ public class Persistance {
         return administrateur.containsKey(email);
     }
 
+    
+    public HashMap<String, Client> getClients(){
+        return clients;
+    }
     public HashMap<String, Releve> getReleves(){
         return releves;
     }

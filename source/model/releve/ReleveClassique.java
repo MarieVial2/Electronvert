@@ -50,8 +50,7 @@ public class ReleveClassique extends Releve {
 
     @Override
     public String toString() {
-        return "ReleveClassique [Client="+getEmail()+", date=" + getDateReleve() +
-               ", indexCumulPlein=" + indexCumulPlein + "]";
+        return "Relevé du "+ getDateReleve() + " avec une consommation de " + indexCumulPlein + " kWh";
     }
 }
 

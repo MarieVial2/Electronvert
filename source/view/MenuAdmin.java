@@ -92,7 +92,7 @@ public class MenuAdmin {
             else if(choix == 4){ System.out.println("à coder"); }
             else if(choix == 0){
                 continuer = false;
-                System.out.println("Retour Menu Principale \n");
+                System.out.println("Retour Menu Principal \n");
             }
             else{
                 System.out.println("Choix invalide. Veuillez réessayer.");}

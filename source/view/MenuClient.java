@@ -1,6 +1,7 @@
-package view;
+ package view;
 
 import controller.FactureController;
+import controller.ReleveController;
 import data.Persistance;
 import model.utilisateurs.Client;
 
@@ -52,21 +53,22 @@ public class MenuClient {
         boolean continuer = true;
         FactureController factureController = new FactureController(persistance);
         factureController.genererFacture();
+        ReleveController releveController = new ReleveController(persistance);
 
         while(continuer){
             afficherMenu();
             System.out.println("Veuillez saisir votre choix : ");
             choix = scanner.nextInt();
             scanner.nextLine();
-            System.out.println(this.actif.getEmail());
+            
             if(choix == 1){ factureController.consulterFacture(this.actif.getEmail());}
-            else if(choix == 2){ System.out.println("à coder");}
-            else if(choix == 3){ System.out.println("à coder");}
-            else if(choix == 4){ System.out.println("à coder");}
-            else if(choix == 5){ System.out.println("à coder");}
+            else if(choix == 2){ releveController.consulterReleve(this.actif.getEmail());}
+            else if(choix == 3){ System.out.println("Fonctionnalité indisponible, veuillez contacter le service client au 04.00.00.00.00. Merci pour votre compréhension.");}
+            else if(choix == 4){ System.out.println("Fonctionnalité indisponible, veuillez contacter le service client au 04.00.00.00.00. Merci pour votre compréhension.");}
+            else if(choix == 5){ System.out.println("Fonctionnalité indisponible, veuillez contacter le service client au 04.00.00.00.00. Merci pour votre compréhension.");}
             else if(choix == 0){
                 continuer = false;
-                System.out.println("Retour Menu Principale \n");
+                System.out.println("Retour Menu Principal \n");
             }
             else {
                 System.out.println("Choix invalide. Veuillez réessayer.");

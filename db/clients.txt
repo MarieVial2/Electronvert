@@ -10,6 +10,7 @@ s|s||115
 hul@dmekd.fr|mazut|porti|108306
 7|7|7|0
 paul@hotmail.fr|monsieur|paul|-1147511999
+marie@gmail.com|marie|marie|107961
 client|client|client|-1357712437
 truc||machin|3201
 gdfs|fdqgs|gdfsg|3167850

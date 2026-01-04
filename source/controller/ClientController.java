@@ -5,16 +5,15 @@
 package controller;
 
 import data.Persistance;
-import java.util.Date;
 import model.utilisateurs.Client;
 
 /**
- *
- * @author vialm
+ * Controller de Client où on récupère l'instance de Persistance dans le constructeur
+ * @author p2510730 Marie Vial
  */
 public class ClientController {
-    private int compteur = 0;
-    private Persistance persistance = new Persistance();
+    private Persistance persistance;
+    
     public ClientController(Persistance persistance){this.persistance = persistance;}
 /**
  * Ajoute un nouveau client dans le système.
@@ -26,9 +25,7 @@ public class ClientController {
  public Client ajouterClient(String nom, String prenom, String email, int motDePasse){
         Client nouveauClient = null;
         if(!persistance.ClientUnique(email)) {
-            nouveauClient = new Client(nom, prenom, email, motDePasse);
-            compteur++;
-            nouveauClient.setId(compteur);
+            nouveauClient = new Client(nom, prenom, email, motDePasse);            
             persistance.ajouterClient(nouveauClient);
             System.out.println("Inscription réussie en tant que client !");
         }
@@ -36,10 +33,10 @@ public class ClientController {
             System.out.println("Echec inscription le client existe deja !");
         }
         return nouveauClient;
-
-    }
+    }    
     
+    //Une méthode permettant de retourner le nombre de Clients dans la HashMap
     public int compterClient() {
-        return compteur;
+        return persistance.getClients().size();
     }
 }
