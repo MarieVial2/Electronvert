@@ -45,7 +45,8 @@ A l'avenir, il faudrait permettre de pouvoir générer des relevés avec d'autre
 2. STRUCTURE GÉNÉRALE DU PROJET
 -------------------------------------------------
 Nous avons respecté une architecture MVC : Model View Controller. Cette architecture est clairement visible dans l'arborescence du projet.
-Vous trouverez l'UML de ce projet pour une vue plus détaillée.
+Vous trouverez le schéma UML de ce projet pour une vue plus détaillée dans le dossier uml.
+La javadoc du projet est accessible dans le dossier javadoc.
 
 - Classes représentant les utilisateurs :
   - Client
@@ -80,12 +81,11 @@ Côté client :
 Côté administrateur :
 - Ajout de nouveaux utilisateurs (clients ou administrateurs)
 - Modification des informations des clients
-- Gestion des données de consommation
 
-De plus, nous avons créé un système de simulation :
-- Un SimulateurLinky permet de générer des relevés de consommation
-- Les consommations sont incrémentées automatiquement chaque mois
-- Les relevés de ces consommations sont utilisés générer des factures
+De plus :
+- Un SimulateurLinky permet de générer des relevés de consommation qui est incrémentée automatiquement chaque mois
+- Les relevés de ces consommations sont utilisés pour générer des factures
+- Persistance des données : une gestion des données permettant d'enregistrer et de lire les données dans les fichiers relatifs aux utilisateurs ou à la consommation. Ces fichiers sont accessibles dans le dossier db.
 
 
 4. PRÉREQUIS
@@ -97,8 +97,7 @@ Version recommandée :
 - Java JDK 11 minimum conseillée
 
 Le projet utilise notamment :
-- java.util (HashMap, ArrayList, List, Comparator, etc.)
-- java.time (LocalDate, DateTimeFormatter)
+- java.util (HashMap, ArrayList, List, Comparator, etc.), java.time (LocalDate, DateTimeFormatter), etc...
 - la programmation orientée objet (classes, héritage, polymorphisme)
 
 
@@ -139,6 +138,6 @@ Vous verrez alors apparaitre le menu interactif dans la console.
 
 - Lancer l’application (Run/Exécuter dans votre IDE, voir section précédente)
 - Créer un compte client ou se connecter
-- Consulter les consommations et les factures (seul l'utilisateur 'test' avec le mot de passe 'test' peut actuellement consulter ses factures relevés) : elles apparaissent au dessus du menu
-- Se connecter en tant qu’administrateur pour gérer les utilisateurs
+- Après connexion, consulter les consommations et/ou les factures (seul l'utilisateur 'test' avec le mot de passe 'test' peut actuellement consulter ses factures relevés) : elles apparaissent au dessus du menu
+- Se connecter en tant qu’administrateur pour gérer les utilisateurs (ajout d'utilisateur, modification utilisateur)
 

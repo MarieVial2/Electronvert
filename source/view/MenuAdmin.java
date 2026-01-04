@@ -88,8 +88,8 @@ public class MenuAdmin {
                     System.out.println("Choix invalide. Veuillez réessayer.");}
                 }
 
-            else if(choix == 3){ System.out.println("à coder"); }
-            else if(choix == 4){ System.out.println("à coder"); }
+            else if(choix == 3){ System.out.println("Fonctionnalité indisponible. Merci de votre compréhension."); }
+            else if(choix == 4){ System.out.println("Fonctionnalité indisponible. Merci de votre compréhension."); }
             else if(choix == 0){
                 continuer = false;
                 System.out.println("Retour Menu Principal \n");
