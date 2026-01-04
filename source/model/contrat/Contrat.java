@@ -5,9 +5,13 @@ import java.time.LocalDate;
 import model.releve.Releve;
 
 /**
+ * @author Changmei KE
+ * 
  * Classe abstraite représentant un contrat d'électricité.
- * Un contrat est lié à un client et sert à calculer les factures
- * à partir des relevés de compteur.
+ * <p>
+ * Un contrat est lié à un client et permet de calculer les factures
+ * à partir des relevés de compteur Linky.
+ * </p>
  */
 public abstract class Contrat {
 
@@ -92,17 +96,19 @@ public abstract class Contrat {
     }
 
     /**
-     * Calcul de la facture à partir d'un relevé et du relevé précédent.
-     * Utilisé pour gérer la consommation cumulée du compteur Linky.
-     * @return le montant de la facture
-     * @param releve le relevé courant du compteur
-     * @param relevePrecedent le relevé précédent du compteur
+     * Calcule le montant de la facture à partir d'un relevé courant
+     * et du relevé précédent.
+     *
+     * @param releve releve courant du compteur
+     * @param relevePrecedent releve précédent servant au calcul de la consommation
+     * @return le montant de la facture calculée
      */
     public abstract double calculerFacture(Releve releve, Releve relevePrecedent);
 
-    /**
-     * Affichage lisible du contrat (utilisé en console)
-     * @return 
+     /**
+     * Retourne une représentation textuelle du contrat.
+     *
+     * @return une chaîne de caractères décrivant le contrat
      */
     @Override
     public final String toString() {
@@ -115,9 +121,12 @@ public abstract class Contrat {
                 '}';
     }
 
-    /**
-     * Deux contrats sont égaux s'ils ont le même identifiant 
-     * @param o l'objet à comparer avec ce contrat
+     /**
+     * Compare ce contrat à un autre objet.
+     * Deux contrats sont égaux s'ils ont le même identifiant.
+     *
+     * @param o l'objet à comparer
+     * @return true si les contrats ont le même identifiant, false sinon
      */
     @Override
     public boolean equals(Object o) {
@@ -131,6 +140,12 @@ public abstract class Contrat {
     return idContrat == contrat.idContrat;
     }
 
+    
+     /**
+     * Retourne le hash code du contrat.
+     *
+     * @return le hash code basé sur l'identifiant du contrat
+     */
     @Override
     public int hashCode() {
         return Integer.hashCode(idContrat);
