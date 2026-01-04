@@ -3,6 +3,12 @@ package linky;
 /**
  *
  * @author Changmei KE
+ * 
+ *  * Classe principale de simulation du compteur Linky.
+ * Elle génère des fichiers de relevés mensuels cumulés
+ * pour les contrats tarif plein et heures pleines / heures creuses.
+ *
+ * Ces fichiers seront ensuite utilisés pour calculer les factures.
  */
 
 
@@ -17,7 +23,7 @@ public class MainSimulation {
         try {
             SimulateurLinky simulateur;
 
-            // Tarif plein
+             // Simulation d'un compteur Linky en tarif plein
             simulateur = new SimulateurLinkyPlein(1500);
             simulateur.genererFichier(
                     "db/releves_plein.txt",
@@ -25,7 +31,7 @@ public class MainSimulation {
                     12
             );
 
-            // HP / HC
+             // Simulation d'un compteur Linky en heures pleines / heures creuses
             simulateur = new SimulateurLinkyHPHC(900, 600);
             simulateur.genererFichier(
                     "db/releves_hphc.txt",

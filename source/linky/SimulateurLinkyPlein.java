@@ -10,7 +10,8 @@ import java.io.IOException;
 import java.time.LocalDate;
 
 /**
- * Simulateur Linky - Tarif Plein
+ * Simulateur Linky pour un compteur à tarif plein.
+ * Génère des relevés mensuels cumulés avec un seul index.
  */
 public class SimulateurLinkyPlein extends SimulateurLinky {
 
