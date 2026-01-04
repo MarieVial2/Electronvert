@@ -11,11 +11,10 @@ import model.facture.ModeFacturation;
 
 
 /**
- *
- * @author vialm
+ * Modèle de Client
+ * @author p2510730 Marie Vial
  */
 public class Client extends Utilisateur {
-    private int id;
     private Date dateSouscription;
     private Date dateFinContrat;
     private TypeContrat typeContrat;
@@ -33,19 +32,13 @@ public class Client extends Utilisateur {
     }
 
 
-
+    /**
+     *Constructeur simple pour créer un client avec mot de passe déjà hashé.
+     * @author Jounaid
+     */
     public Client(String nom, String prenom, String email, int motDePasse){
         super(nom, prenom, email, motDePasse);
         this.dateSouscription = new Date();
-
-    }
-
-    public int getId() {
-        return id;
-    }
-
-    public void setId(int id) {
-        this.id=id;
 
     }
 

@@ -7,8 +7,8 @@ package model.facture;
 import java.util.Date;
 
 /**
- * 
- * @author Marie Vial
+ * Le modèle de Facture
+ * @author p2510730 Marie Vial
  */
 public class Facture {
     private int id;

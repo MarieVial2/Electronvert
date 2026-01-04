@@ -16,8 +16,8 @@ import model.releve.Releve;
 import model.releve.ReleveClassique;
 
 /**
- *
- * @author Marie Vial
+ * Controller de Facture. Une persistance à passer dans le constructeur pour garder la même instance de Persistance sur le projet
+ * @author p2510730 Marie Vial
  */
 public class FactureController {
     private int compteur = 1;
@@ -29,19 +29,18 @@ public class FactureController {
     
     public void genererFacture(){
         HashMap<String, Releve> releves = persistance.getReleves();
-        List<Releve> liste = new ArrayList<>(releves.values());
-        //Je choisis cette notation pour éviter d'avoir à redéfinir le comparateur
+        List<Releve> liste = new ArrayList<Releve>(releves.values());
+        //Je choisis cette notation pour éviter d'avoir à redéfinir le comparateur. 
+        //Ici cela trie la liste par email, et si l’email est le même, trie par date.
+        
         liste.sort(Comparator.comparing(Releve::getEmail).thenComparing(Releve::getDateReleve)); 
         
         String email = "";
-        
         double montantTotal = 0;
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy/MM/dd");
         LocalDate date = LocalDate.parse("1991/01/01", formatter);
         
-        
-                    
-        
+
         for (Releve releve : liste){
             
             if (email.equals(releve.getEmail())){
