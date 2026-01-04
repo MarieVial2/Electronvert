@@ -1,0 +1,1 @@
+packageSearchIndex = [{"l":"All Packages","url":"allpackages-index.html"},{"l":"controller"},{"l":"data"},{"l":"linky"},{"l":"model.contrat"},{"l":"model.facture"},{"l":"model.releve"},{"l":"model.utilisateurs"},{"l":"model.utils"},{"l":"view"}]
