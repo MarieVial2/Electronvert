@@ -16,7 +16,12 @@ public class Facture {
     private Date dateEmission;
     private Statut statut;
     private double montantTotal;
-
+/**
+ * Le constructeur de Facture
+ * @param email l'email du client
+ * @param montantTotal le montant de la facture
+ * @author p2510730 Marie Vial
+ */
     public Facture(String email, double montantTotal) {
         this.email = email;
         this.dateEmission = new Date();

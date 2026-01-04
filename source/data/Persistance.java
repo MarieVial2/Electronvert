@@ -64,6 +64,7 @@ public class Persistance {
 
     /**Ajoute une facture dans HashMap
      * @author Jounaid Mazni
+     * @author Marie Vial
      */
     public void ajouterFacture(Facture facture){
         factures.put(String.valueOf(facture.getId()), facture);

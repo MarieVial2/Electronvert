@@ -5,8 +5,8 @@
 package model.facture;
 
 /**
- *
- * @author vialm
+ * Enum des différents statuts d'une facture
+ * @author Marie Vial
  */
 public enum Statut {
     EMISE,

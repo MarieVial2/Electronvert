@@ -16,17 +16,27 @@ import model.releve.Releve;
 import model.releve.ReleveClassique;
 
 /**
- * Controller de Facture. Une persistance à passer dans le constructeur pour garder la même instance de Persistance sur le projet
+ * Controller de Facture. 
  * @author p2510730 Marie Vial
  */
 public class FactureController {
     private int compteur = 1;
     private Persistance persistance;
     
+/**
+ * Constructeur de Facture. Une persistance à passer dans le constructeur pour garder la même instance de Persistance sur le projet
+ * @author p2510730 Marie Vial
+ */
     public FactureController(Persistance persistance){
         this.persistance = persistance;
     }
     
+/**
+ * Récupère les relevés de la persistance dans une Hashmap et les place dans une Liste pour pouvoir faire un tri 
+ * par mail puis par date. 
+ * Parcourir tous les relevés, comparer la différence de consommation d’un mois à l'autre puis enfin, générer une facture.
+ * @author p2510730 Marie Vial
+ */
     public void genererFacture(){
         HashMap<String, Releve> releves = persistance.getReleves();
         List<Releve> liste = new ArrayList<Releve>(releves.values());
@@ -53,18 +63,21 @@ public class FactureController {
                     montantTotal = montantTotal + difference;
                 }
             }
-            
             email = releve.getEmail();
             date = releve.getDateReleve();
             
-            
         }
-        
-       
-        
         
     }
     
+ /**
+ * Créé une facture en lui attribuant un Id s'incrémentant avec un compteur à chaque nouvelle facture. 
+ * Puis, appel à la méthode ajouterFacture() de la persistance pour l'ajouter à la HashMap
+ * @param email l'email du client
+ * @param montantTotal le montant de la facture à ajouter
+ * @return la facture créée au sein de la méthode
+ * @author p2510730 Marie Vial
+ */
     public Facture ajouterFacture(String email, double montantTotal){
         Facture facture = new Facture(email, montantTotal);
         compteur++;
@@ -73,6 +86,11 @@ public class FactureController {
         return facture;
     }
     
+ /**
+ * Methode qui affiche toutes les factures d'un client en les récupérant de la HashMap de la persistance.
+ * @param email l'email du client
+ * @author p2510730 Marie Vial
+ */
     public void consulterFacture(String email) {
         HashMap<String, Facture> factures = persistance.getFactures();
         for (Facture facture: factures.values()) {

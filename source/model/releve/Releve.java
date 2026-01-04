@@ -6,10 +6,10 @@ import java.time.LocalDate;
  * @author Changmei KE
  * 
  * Classe abstraite représentant un relevé de compteur électrique.
- * <p>
+ * 
  * Un relevé correspond à un index cumulatif du compteur Linky
  * à une date donnée.
- * </p>
+ * 
  */
 
     public abstract class Releve {

@@ -7,12 +7,15 @@ import model.releve.Releve;
 import model.releve.ReleveClassique;
 
 /**
- * Controller des Relevés, avec une persistance passée dans le constructeur pour maintenir une seule instance de Persistance dans le projet
+ * Controller des Relevés
  * @author Marie Vial
  */
 public class ReleveController {
     private Persistance persistance;
-    
+ /**
+ * Constructeur des Relevés avec une persistance passée dans le constructeur pour maintenir une seule instance de Persistance dans le projet
+ * @author Marie Vial
+ */
     
     public ReleveController(Persistance persistance){
         this.persistance = persistance;

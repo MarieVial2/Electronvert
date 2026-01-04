@@ -20,8 +20,18 @@ public class Client extends Utilisateur {
     private TypeContrat typeContrat;
     private ModeFacturation modeFacturation;
 
-
-    public Client(String nom, String prenom, String email, Date dateSouscription, Date dateFinContrat, TypeContrat typeContrat, ModeFacturation modeFacturation, int motDePasse) {
+/**
+ * Constructeur de Client
+ * @param nom le nom du client
+ * @param prenom le prénom du client
+ * @param email l'email du client
+ * @param dateFinContrat la date de fin de contrat
+ * @param typeContrat le type de contrat
+* @param modeFacturation le mode de facturation
+ * @param motDePasse le mot de passe du client
+ * @author p2510730 Marie Vial
+ */
+    public Client(String nom, String prenom, String email, Date dateFinContrat, TypeContrat typeContrat, ModeFacturation modeFacturation, int motDePasse) {
 
         super(nom, prenom, email, motDePasse);
         this.dateSouscription = new Date();
@@ -34,6 +44,10 @@ public class Client extends Utilisateur {
 
     /**
      *Constructeur simple pour créer un client avec mot de passe déjà hashé.
+     * @param nom le nom du client
+    * @param prenom le prénom du client
+    * @param email l'email du client
+    * @param motDePasse le mot de passe du client
      * @author Jounaid
      */
     public Client(String nom, String prenom, String email, int motDePasse){
