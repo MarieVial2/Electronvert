@@ -16,12 +16,27 @@ public class ClientController {
     private int compteur = 0;
     private Persistance persistance = new Persistance();
     public ClientController(Persistance persistance){this.persistance = persistance;}
-    public Client ajouterClient(String nom, String prenom, String email, int motDePasse){
-        Client nouveauClient = new Client(nom, prenom, email, motDePasse);
-        compteur++;
-        nouveauClient.setId(compteur);
-        persistance.ajouterClient(nouveauClient);
+/**
+ * Ajoute un nouveau client dans le système.
+ * Vérifie d'abord l'unicité de l'email avant de créer le client.
+ * Si l'email existe déjà, affiche un message d'erreur et retourne null.
+ * Sinon, crée le client, lui attribue un identifiant, le sauvegarde et affiche un message de succès.
+ * @author jounam
+ */
+ public Client ajouterClient(String nom, String prenom, String email, int motDePasse){
+        Client nouveauClient = null;
+        if(!persistance.ClientUnique(email)) {
+            nouveauClient = new Client(nom, prenom, email, motDePasse);
+            compteur++;
+            nouveauClient.setId(compteur);
+            persistance.ajouterClient(nouveauClient);
+            System.out.println("Inscription réussie en tant que client !");
+        }
+        else{
+            System.out.println("Echec inscription le client existe deja !");
+        }
         return nouveauClient;
+
     }
     
     public int compterClient() {

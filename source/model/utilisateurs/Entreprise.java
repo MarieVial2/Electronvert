@@ -1,5 +1,9 @@
 package model.utilisateurs;
-
+/**
+ *Classe heritant d'utilisateur,
+ * Sert de classe de base pour les administrateurs
+ * @author Jounaid Mazni
+ */
 public class Entreprise extends Utilisateur {
     private String nomEntreprise;
 

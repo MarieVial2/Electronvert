@@ -6,17 +6,32 @@ import model.utilisateurs.Client;
 
 import java.util.Scanner;
 
-/*
- * @p1911799 Jounaid Mazni
+/**
+ * Menu de l'espace personnel client.
+ * Permet au client connecté de consulter ses factures, consommations,
+ * paiements et de modifier ses préférences de facturation
+ * @author Jounaid Mazni
  */
 
 public class MenuClient {
+    /**
+     * Constructeur du menu client.
+     * Initialise le menu avec le client connecté et l'instance de persistance.
+     *
+     * @author Jounaid Mazni
+     */
     public MenuClient(Client session, Persistance persistance){
         this.actif = session;
         this.scanner = new Scanner(System.in);
         this.persistance = persistance;
         
     }
+    /**
+     * Affiche le menu de l'espace personnel client.
+     * Présente les options disponibles : consultation de factures,
+     * consommations, paiements et modification des préférences.
+     * @author Jounaid Mazni
+     */
     public void afficherMenu() {
         System.out.println("=== Espace personel : " + actif.getNom() + " " + actif.getPrenom() +" ===");
         System.out.println("1. Consulter factures");
@@ -26,7 +41,13 @@ public class MenuClient {
         System.out.println("5. Changer offre tarifaire");
         System.out.println("0. Quitter");
     }
-
+    /**
+     * Démarre la boucle principale du menu client.
+     * Génère d'abord les factures pour ce client, puis affiche le menu
+     * et traite les choix de l'utilisateur jusqu'à la déconnexion
+     * @author Jounaid Mazni
+     * @author marie vial
+     */
     public void demarrer(){
         boolean continuer = true;
         FactureController factureController = new FactureController(persistance);

@@ -4,7 +4,7 @@ import data.Persistance;
 import view.Menu;
 
 
-/*
+/**Porte d'entrée du code
  * @author Jounaid Mazni
  */
 

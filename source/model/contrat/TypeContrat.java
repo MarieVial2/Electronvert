@@ -9,6 +9,23 @@ package model.contrat;
  * @author vialm
  */
 public class TypeContrat {
+
+    public String getNom() {
+        return nom;
+    }
+
+    public double getTarif() {
+        return tarif;
+    }
+
+    public void setNom(String nom) {
+        this.nom = nom;
+    }
+
+    public void setTarif(double tarif) {
+        this.tarif = tarif;
+    }
+
     private String nom;
     private double tarif;
 }

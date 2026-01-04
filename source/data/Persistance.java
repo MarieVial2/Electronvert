@@ -28,7 +28,14 @@ import model.releve.ReleveClassique;
 
 public class Persistance {
 
-
+    /**
+     * Constructeur de la classe Persistance.
+     * Initialise les HashMap et charge automatiquement toutes les données
+     * depuis les fichiers texte (clients, administrateurs, relevés).
+     * Si les fichiers n'existent pas, les HashMap restent vides.
+     *
+     * @author Jounaid Mazni
+     */
     public Persistance() {
         clients = new HashMap<>();
         administrateur = new HashMap<>();
@@ -40,21 +47,37 @@ public class Persistance {
         
 
     }
+    /**Ajoute un client dans la HashMap
+     * @author Jounaid Mazni
+     */
     public void ajouterClient(Client client) {
         clients.put(client.getEmail(), client);
         this.sauvegarder();
     }
+    /**Ajoute un administrateur dans la HashMap
+     * @author Jounaid Mazni
+     */
     public void ajouterAdministrateur(Entreprise admin){
         administrateur.put(admin.getEmail(), admin);
         this.sauvegarder();
     }
-    
+
+    /**Ajoute une facture dans HashMap
+     * @author Jounaid Mazni
+     */
     public void ajouterFacture(Facture facture){
         factures.put(String.valueOf(facture.getId()), facture);
         this.sauvegarder();
     }
-    
 
+    /**
+     * Charge tous les clients depuis le fichier db/clients.txt.
+     * Format attendu : email|nom|prenom|motDePasseHash
+     * Si le fichier n'existe pas, la méthode ne fait rien.
+     * En cas d'erreur de lecture, affiche un message d'erreur.
+     *
+     * @author Jounaid Mazni
+     */
     private void chargerClients() {
         File file = new File("db/clients.txt");
 
@@ -85,7 +108,14 @@ public class Persistance {
         }
     }
 
-
+    /**
+     * Charge tous les administrateurs depuis le fichier db/admins.txt.
+     * Format attendu : email|nom|prenom|motDePasseHash
+     * Si le fichier n'existe pas, la méthode ne fait rien.
+     * En cas d'erreur de lecture, affiche un message d'erreur.
+     *
+     * @author Jounaid Mazni
+     */
     private void chargerAdmins() {
         File file = new File("db/admins.txt");
 
@@ -122,7 +152,15 @@ public class Persistance {
         }
     }
 
-
+    /**
+     * Authentifie un utilisateur et lance le menu approprié selon son type.
+     * Vérifie d'abord dans la HashMap des clients, puis des administrateurs.
+     * Compare le hash du mot de passe saisi avec celui stocké.
+     * Si l'authentification réussit, crée et lance MenuClient ou MenuAdmin.
+     * Affiche un message d'erreur si l'utilisateur n'existe pas ou si le mot de passe est incorrect.
+     *
+     * @author Jounaid Mazni
+     */
     public void authentification(String email, String mdp){
         if(clients.containsKey(email)) {
             Client session = clients.get(email);
@@ -137,7 +175,7 @@ public class Persistance {
             Entreprise session = administrateur.get(email);
             if(session.getmotDePasse() == mdp.hashCode()) {
                 System.out.println("Connexion administrateur reussi");
-                MenuAdmin MA = new MenuAdmin(administrateur.get(email));
+                MenuAdmin MA = new MenuAdmin(administrateur.get(email),this);
                 MA.demarrer();
             }
         }
@@ -145,7 +183,9 @@ public class Persistance {
             System.out.println("Utilisateur introuvable");
         }
     }
-
+    /** Sauvegarde toutes les données dans les fichiers texte.
+     * @author Jounaid Mazni
+     */
     public void sauvegarder(){
         try {
 
@@ -219,6 +259,25 @@ public class Persistance {
         } catch (IOException e) {
             System.out.println("Erreur lors du chargement des relevés");
         }
+    }
+
+    public Client getClient(String email){
+        return clients.get(email);
+    }
+
+    /**Permet de tester l'unicité d'un nouveau client avant de le crée,
+     *Retourne True si le client existe.
+     *@author Jounaid Mazni
+     */
+    public boolean ClientUnique(String email){
+        return clients.containsKey(email);
+    }
+    /**Permet de tester l'unicité d'un nouveau administrateur avant de le crée,
+     *Retourne True si le client existe.
+     *@author Jounaid Mazni
+     */
+    public boolean AdminUnique(String email){
+        return administrateur.containsKey(email);
     }
 
     public HashMap<String, Releve> getReleves(){
