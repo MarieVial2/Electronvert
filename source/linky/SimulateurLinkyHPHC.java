@@ -11,7 +11,8 @@ import java.io.IOException;
 import java.time.LocalDate;
 
 /**
- * Simulateur Linky - Heures Pleines / Heures Creuses
+ * Simulateur Linky pour un compteur Heures Pleines / Heures Creuses.
+ * Génère des relevés mensuels cumulés pour les deux index.
  */
 public class SimulateurLinkyHPHC extends SimulateurLinky {
 
